@@ -24,12 +24,14 @@ https://ih6297191-sudo.github.io/bean-house/
 
 ## Demo features
 
-- Nine responsive routes with a consistent premium coffee brand system
-- Searchable and filterable menu
-- Product details with size and temperature options
-- Persistent cart and wishlist using LocalStorage
-- Cart drawer and full cart/checkout pages
-- Frontend-only contact, newsletter and order confirmation flows
-- Responsive gallery lightbox and mobile navigation
+- Responsive home, menu, product, story, gallery, locations, contact, cart, checkout and not-found experiences
+- Searchable, sortable menu with category filters and product quick view
+- Product details with priced drink sizes and coffee bag weights
+- Persistent cart variants, wishlist and demo coupon using LocalStorage
+- Scroll-triggered four-item navigation, synchronized favorites drawer and validated demo login (no real authentication)
+- Delivery fee calculation, validated checkout and frontend-only order confirmation
+- Validated frontend-only contact and newsletter feedback
+- Filterable gallery with keyboard-accessible lightbox controls and responsive mobile navigation
+- Local image assets with graceful fallbacks and GitHub Pages base-path support
 
 All branch, location and order data is fictional. Checkout does not process payments or submit orders.

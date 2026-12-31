@@ -6,12 +6,14 @@ import ProductCard from '../components/ProductCard'
 import Newsletter from '../components/Newsletter'
 import { publicAsset } from '../utils/assets'
 import { products, categories } from '../data/products'
+import { testimonials } from '../data/testimonials'
+import SafeImage from '../components/SafeImage'
 
 export default function Home() {
   return (
     <main>
       <section className="hero">
-        <img src={publicAsset('/images/hero/hero-espresso.jpg')} alt="Espresso in a ceramic cup on a wooden table" />
+        <SafeImage src={publicAsset('/images/products/item-01.jpg')} alt="Espresso in a ceramic cup on a wooden table" />
         <div className="hero-overlay" />
         <motion.div className="hero-content" initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }}>
           <p className="eyebrow light">Specialty coffee · Dhaka</p>
@@ -24,7 +26,7 @@ export default function Home() {
       <section className="section category-section">
         <SectionHeading eyebrow="Curated for every moment" title="Discover our coffee" />
         <div className="category-grid">{categories.map((category, i) => <motion.div key={category.name} className="category-card" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .08 }}>
-          <Link to={`/menu?category=${encodeURIComponent(category.name)}`}><img src={category.image} alt={category.name} /><div><p>{category.label}</p><h3>{category.name}</h3><span>Explore <ArrowRight size={15} /></span></div></Link>
+          <Link to={`/menu?category=${encodeURIComponent(category.name)}`}><SafeImage src={category.image} alt={category.name} /><div><p>{category.label}</p><h3>{category.name}</h3><span>Explore <ArrowRight size={15} /></span></div></Link>
         </motion.div>)}</div>
       </section>
 
@@ -34,12 +36,12 @@ export default function Home() {
       </section>
 
       <section className="story-section">
-        <div className="story-image"><img src={publicAsset('/images/interiors/interior.jpg')} alt="Warm, empty specialty coffee shop interior" /></div>
+        <div className="story-image"><SafeImage src={publicAsset('/images/interiors/interior.jpg')} alt="Warm, empty specialty coffee shop interior" /></div>
         <div className="story-copy"><p className="eyebrow">Our story</p><h2>Made from origin,<br />served with intention.</h2><p>BEAN HOUSE began with a simple idea: exceptional coffee should feel both memorable and unpretentious. We partner with small farms, roast with restraint, and serve every cup with care.</p><Link className="text-link" to="/about">Discover our philosophy <ArrowRight size={16} /></Link></div>
       </section>
 
       <section className="promo-banner">
-        <img src={publicAsset('/images/banners/banner.jpg')} alt="Freshly roasted coffee beans" />
+        <SafeImage src={publicAsset('/images/banners/banner.jpg')} alt="Freshly roasted coffee beans" />
         <div><p className="eyebrow light">The slow morning ritual</p><h2>Freshly baked.<br />Always worth it.</h2><Link className="button cream" to="/menu?category=Desserts%20%26%20Bakery">Explore Bakery <ArrowRight size={18} /></Link></div>
       </section>
 
@@ -55,12 +57,16 @@ export default function Home() {
       <section className="section house-section">
         <SectionHeading eyebrow="At the House" title="More than a daily cup" text="A slower way to enjoy coffee, from carefully selected origins to the small rituals that make a visit memorable." />
         <div className="house-grid">
-          <Link to="/about" className="house-card"><img src={publicAsset('/images/gallery/coffee-pack.jpg')} alt="Specialty coffee packaging" /><div><p>Our approach</p><h3>How we source</h3><span>Discover our coffee <ArrowRight size={15} /></span></div></Link>
-          <Link to="/menu" className="house-card"><img src={publicAsset('/images/gallery/brewing.jpg')} alt="Coffee brewing equipment" /><div><p>On the bar</p><h3>Crafted by hand</h3><span>Explore the menu <ArrowRight size={15} /></span></div></Link>
-          <Link to="/locations" className="house-card"><img src={publicAsset('/images/interiors/interior-2.jpg')} alt="Modern Bean House cafe interior" /><div><p>Your neighbourhood</p><h3>Stay a while</h3><span>Find a location <ArrowRight size={15} /></span></div></Link>
+          <Link to="/about" className="house-card"><SafeImage src={publicAsset('/images/products/item-24.jpg')} alt="Specialty coffee packaging" /><div><p>Our approach</p><h3>How we source</h3><span>Discover our coffee <ArrowRight size={15} /></span></div></Link>
+          <Link to="/menu" className="house-card"><SafeImage src={publicAsset('/images/gallery/beans.jpg')} alt="Coffee beans selected for roasting" /><div><p>On the bar</p><h3>Crafted with care</h3><span>Explore the menu <ArrowRight size={15} /></span></div></Link>
+          <Link to="/locations" className="house-card"><SafeImage src={publicAsset('/images/interiors/interior.jpg')} alt="Quiet, empty cafe interior" /><div><p>Your neighbourhood</p><h3>Stay a while</h3><span>Find a location <ArrowRight size={15} /></span></div></Link>
         </div>
       </section>
 
+      <section className="section testimonial-section">
+        <SectionHeading eyebrow="Kind words, shared slowly" title="From our community" align="center" />
+        <div className="testimonial-grid">{testimonials.map((testimonial) => <article key={testimonial.name}><span aria-hidden="true">“</span><blockquote>{testimonial.quote}</blockquote><h4>{testimonial.name}</h4><p>{testimonial.role}</p></article>)}</div>
+      </section>
       <section className="location-strip"><div><p className="eyebrow">Our flagship</p><h2>Come stay awhile.</h2><p><MapPin size={17} /> 24 Gulshan Avenue, Dhaka</p><p>Daily · 7:00 AM — 10:00 PM</p></div><Link className="button outline" to="/locations">View Locations <ArrowRight size={18} /></Link></section>
       <Newsletter />
     </main>
